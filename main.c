@@ -1,17 +1,32 @@
-#include <stdio.h>
 #include <windows.h>
-#include <stdlib.h>
-#include <conio.h>
 #include "casse_brique.h"
 
-int main (){
-    char aire_jeu[15][30];
-    char balle='O';
-    char barre[5]={'=','=','=','=','='};
-    def_aire_jeu(aire_jeu, balle, barre);
+int main(){
+    Jeu jeu;
+    char commande;
+
+    initialiserJeu(&jeu);
+
+    while (!jeu.perdu && !jeu.quitter) {
+        afficherJeu(&jeu);
+
+        commande = lireCommandeNonBloquante();
+        deplacerPlateforme(&jeu, commande);
+        if (jeu.quitter) {
+            break;
+        }
+
+        avancerBalle(&jeu);
+
+        
+        if (compterBriques(&jeu) == 0) {
+            initialiserBriques(&jeu);
+        }
+
+        
+        Sleep(jeu.delai);
+    }
+
     
-
-
-
     return 0;
 }
